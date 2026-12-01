@@ -121,4 +121,14 @@ $(function () {
     $("#api-scope-table").DataTable(tableOption);
 
     multiSelectRowCheckbox($("#api-scope-table"))
+
+    $("#edit-api-scope-table").DataTable(tableAccessOption("role_1", "group_entities_data"));
+
+    multiSelectRowCheckbox($("#edit-api-scope-table"));
+
+    // the table starts hidden inside the collapse, so fix the column widths when it opens
+    $("#editApiKeyPermissions").on("shown.bs.collapse", function () {
+        $("#edit-api-scope-table").DataTable().columns.adjust();
+    });
+
 });

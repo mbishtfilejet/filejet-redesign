@@ -1695,8 +1695,116 @@
                             <h4 class="text-capitalize fs-5 mb-2 fw-semibold">Permissions</h4>
                             <p class="integration-meta mb-3">View, Edit and Submit on all groups and entities. Download,
                                 Invoices and Acknowledge on select groups.</p>
-                            <button type="button" class="btn btn-outline-indigo p-2 py-0 rounded-1 text-capitalize">Edit
-                                Permissions</button>
+                            <button type="button" class="btn btn-outline-indigo p-2 py-0 rounded-1 text-capitalize btn-collapse"
+                                data-bs-toggle="collapse" data-bs-target="#editApiKeyPermissions" aria-expanded="false"
+                                aria-controls="editApiKeyPermissions">Edit Permissions</button>
+                            <div class="collapse" id="editApiKeyPermissions">
+                                <div class="pt-4">
+                                    <div class="bg-white rounded-2 position-relative mb-4">
+                                        <span
+                                            class="icon icon-search-grey opacity-25 position-absolute top-50 translate-middle ms-4"></span>
+                                        <input type="text"
+                                            class="no-bg form-control search-input w-100 bg-transparent p-2 ps-5 m-0 rounded-2 border border-1"
+                                            placeholder="Search">
+                                    </div>
+                                    <div class="userAccessTable border rounded-3 overflow-hidden">
+                                        <table id="edit-api-scope-table"
+                                            class="table table-striped w-100 table-nowrap user-data-table">
+                                            <thead>
+                                                <tr>
+                                                    <th data-orderable="false"></th>
+                                                    <th data-orderable="false" column-id="view">
+                                                        <div class="d-flex align-items-center" data-toggle="tooltip"
+                                                            aria-label="View" data-bs-original-title="View">
+                                                            <span class="icon icon-md icon-view m-0"></span>
+                                                        </div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="edit">
+                                                        <div class="d-flex align-items-center" data-toggle="tooltip"
+                                                            aria-label="Edit" data-bs-original-title="Edit">
+                                                            <span class="icon icon-edit-grey icon-md m-0"></span>
+                                                        </div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="submit">
+                                                        <div class="d-flex align-items-center" data-toggle="tooltip"
+                                                            aria-label="Submit" data-bs-original-title="Submit">
+                                                            <span class="icon icon-submit icon-md m-0"></span>
+                                                        </div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="upload">
+                                                        <div class="d-flex align-items-center" data-toggle="tooltip"
+                                                            aria-label="Upload" data-bs-original-title="Upload">
+                                                            <span class="icon icon-upload icon-md m-0"></span>
+                                                        </div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="download">
+                                                        <div class="d-flex align-items-center" data-toggle="tooltip"
+                                                            aria-label="Download" data-bs-original-title="Download">
+                                                            <span class="icon icon-download icon-md m-0"></span>
+                                                        </div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="invoices">
+                                                        <div class="d-flex align-items-center" data-toggle="tooltip"
+                                                            aria-label="Invoices" data-bs-original-title="Invoices">
+                                                            <span class="icon icon-invoices icon-md m-0"></span>
+                                                        </div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="acknowledge">
+                                                        <div class="d-flex align-items-center" data-toggle="tooltip"
+                                                            aria-label="Acknowledge"
+                                                            data-bs-original-title="Acknowledge">
+                                                            <span class="icon icon-acknowledge icon-md m-0"></span>
+                                                        </div>
+                                                    </th>
+                                                </tr>
+                                                <tr class="group-row odd">
+                                                    <th data-orderable="false">All Groups & Entities</th>
+                                                    <th data-orderable="false" column-id="view">
+                                                        <div class="d-flex align-item-center"><input data-column="view"
+                                                                class="form-check-input green-checkbox allgroup-select row-select ms-1"
+                                                                type="checkbox"></div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="edit">
+                                                        <div class="d-flex align-item-center"><input data-column="edit"
+                                                                class="form-check-input green-checkbox allgroup-select row-select ms-1"
+                                                                type="checkbox"></div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="submit">
+                                                        <div class="d-flex align-item-center"><input
+                                                                data-column="submit"
+                                                                class="form-check-input green-checkbox allgroup-select row-select ms-1"
+                                                                type="checkbox"></div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="upload">
+                                                        <div class="d-flex align-item-center"><input
+                                                                data-column="upload"
+                                                                class="form-check-input green-checkbox allgroup-select row-select ms-1"
+                                                                type="checkbox"></div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="download">
+                                                        <div class="d-flex align-item-center"><input
+                                                                data-column="download"
+                                                                class="form-check-input green-checkbox allgroup-select row-select ms-1"
+                                                                type="checkbox"></div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="invoices">
+                                                        <div class="d-flex align-item-center"><input
+                                                                data-column="invoices"
+                                                                class="form-check-input green-checkbox allgroup-select row-select ms-1"
+                                                                type="checkbox"></div>
+                                                    </th>
+                                                    <th data-orderable="false" column-id="acknowledge">
+                                                        <div class="d-flex align-item-center"><input
+                                                                data-column="acknowledge"
+                                                                class="form-check-input green-checkbox allgroup-select row-select ms-1"
+                                                                type="checkbox"></div>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="mb-3 p-3 bg-white rounded-2">
@@ -1705,9 +1813,22 @@
                                 new
                                 one replaces the current secret. Anything using the old one stops working right away.
                             </p>
-                            <button type="button"
-                                class="btn btn-outline-indigo p-2 py-0 rounded-1 text-capitalize">Generate New
-                                Secret</button>
+                            <button type="button" class="btn btn-outline-indigo p-2 py-0 rounded-1 text-capitalize btn-collapse"
+                                data-bs-toggle="collapse" data-bs-target="#editApiKeySecret" aria-expanded="false"
+                                aria-controls="editApiKeySecret">Generate New Secret</button>
+
+                            <div class="collapse" id="editApiKeySecret">
+                                <div class="pt-4">
+                                    <label class="form-label">API Key Secret</label>
+                                    <div class="integration-key-box p-3 border rounded-2 mb-3">
+                                        <span
+                                            class="integration-key-value text-break api-secret-value">fj_test_8b2f6d1e94c740a3b5e0d7c2a6f1e9b4</span>
+                                    </div>
+                                    <button type="button"
+                                        class="btn btn-outline-indigo p-2 py-0 rounded-1 text-capitalize api-copy-secret">Copy
+                                        Secret</button>
+                                </div>
+                            </div>
                         </div>
 
                         <p class="integration-meta mb-0">Created by Sarah Johnson on Nov 2, 2026
