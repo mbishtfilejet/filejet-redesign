@@ -35,13 +35,12 @@ $(function () {
         $('#integration-log-table').DataTable().columns.adjust();
     });
 
-    const dateRangeInputs = $('.integrationTabsContent input[name="daterange"]');
+    const dateRangeInputs = $('.integrationTabsContent .integration-daterange');
 
     dateRangeInputs.each(function () {
         let el = $(this);
         el.daterangepicker({
             ranges: {
-                'Today': [moment(), moment()],
                 'Last 24 Hours': [moment().subtract(24, 'hours'), moment()],
                 'Last 7 Days': [moment().subtract(6, 'days'), moment()],
                 'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
@@ -60,15 +59,26 @@ $(function () {
         console.log(picker.chosenLabel)
     });
 
+    // show the default range ("Last 24 Hours") on load just for reference only
+    dateRangeInputs.each(function () {
+        const picker = $(this).data('daterangepicker');
+        picker.calculateChosenLabel(); // sets chosenLabel from startDate/endDate
+        $(this).trigger('apply.daterangepicker', [picker]);
+    });
+
 
     const badge = data => `<span class="d-inline-flex rounded-2 p-2 badge-${data.class}">${data.label}</span>`;
 
     // SharePoint / Google Drive / Webhook / API tables
-    function initSyncLogTable(tableId, dataKey, tabId, columns = [
-        { data: "date_time" },
-        { data: "status", render: badge },
-        { data: "message" }
-    ]) {
+    // SharePoint / Google Drive / Webhook / API tables
+    function initSyncLogTable(tableId, dataKey, tabId, {
+        columns = [
+            { data: "date_time" },
+            { data: "status", render: badge },
+            { data: "message" }
+        ],
+        scrollY = false
+    } = {}) {
         $(tableId).DataTable({
             ajax: {
                 url: "../data5.json",
@@ -79,8 +89,8 @@ $(function () {
                 emptyTable: '<p class="emptytabledata">No Records Available</p>'
             },
             scrollX: true,
-            scrollY: "32vh",
-            scrollCollapse: true,
+            scrollY: scrollY,
+            scrollCollapse: true, // ignored when scrollY is false
             columns: columns,
             order: [], // keep JSON order (newest first)
             autoWidth: false,
@@ -95,38 +105,41 @@ $(function () {
         });
     }
 
-    initSyncLogTable('#sharepoint-log-table', 'sharepoint_log_data', '#in-sharepoint-tab');
+    initSyncLogTable('#sharepoint-log-table', 'sharepoint_log_data', '#in-sharepoint-tab', { scrollY: "32vh" });
 
-    initSyncLogTable('#googleDrive-log-table', 'google_drive_log_data', '#in-googleDrive-tab')
+    initSyncLogTable('#googleDrive-log-table', 'google_drive_log_data', '#in-googleDrive-tab', { scrollY: "32vh" });
 
     initSyncLogTable('#webhook-log-table', 'webhook_log_data', '#in-webhook-tab');
 
-
-    initSyncLogTable('#api-keys-table', 'api_keys_data', '#in-api-tab', [
-        { data: "key_name" },
-        { data: "type", render: badge },
-        { data: "created_by" },
-        { data: "date_created" },
-        { data: "last_used" },
-        {
-            data: null, render: function () {
-                return `
+    initSyncLogTable('#api-keys-table', 'api_keys_data', '#in-api-tab', {
+        columns: [
+            { data: "key_name" },
+            { data: "type", render: badge },
+            { data: "created_by" },
+            { data: "date_created" },
+            { data: "last_used" },
+            {
+                data: null, render: function () {
+                    return `
                     <span role="button" tabindex="0">
                         <span data-toggle="tooltip" aria-label="EDIT" data-bs-original-title="EDIT" data-bs-toggle="modal"
                             data-bs-target="#editApiKey" class="icon icon-entity-edit"></span>
                     </span>`;
+                }
             }
-        }
-    ]);
+        ]
+    });
 
-    initSyncLogTable('#api-log-table', 'api_log_data', '#in-api-tab', [
-        { data: "date_time" },
-        { data: "key_name" },
-        { data: "type", render: badge },
-        { data: "action" },
-        { data: "status", render: badge },
-        { data: "details" }
-    ]);
+    initSyncLogTable('#api-log-table', 'api_log_data', '#in-api-tab', {
+        columns: [
+            { data: "date_time" },
+            { data: "key_name" },
+            { data: "type", render: badge },
+            { data: "action" },
+            { data: "status", render: badge },
+            { data: "details" }
+        ]
+    });
 
     const tableOption = tableAccessOption("role_2", "group_entities_data");
 

@@ -398,7 +398,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ["viewContainer", "viewDropdown", "viewSearch", "view-checkbox"],
     ["apiStatusContainer", "apiStatusDropdown", "apiStatusSearch", "apiStatus-checkbox", "apiStatusSelectAll"],
     ["webhookStatusContainer", "webhookStatusDropdown", "webhookStatusSearch", "webhookStatus-checkbox", "webhookStatusSelectAll"],
-    ["sharepointStatusContainer", "sharepointStatusDropdown", "sharepointStatusSearch", "sharepointStatus-checkbox", "sharepointStatusSelectAll"]
+    ["sharepointStatusContainer", "sharepointStatusDropdown", "sharepointStatusSearch", "sharepointStatus-checkbox", "sharepointStatusSelectAll"],
+    ["googleDriveStatusContainer", "googleDriveStatusDropdown", "googleDriveStatusSearch", "googleDriveStatus-checkbox", "googleDriveStatusSelectAll"]
   ];
 
   dropdownConfigs.forEach(args => setupMultiSelect(...args));
