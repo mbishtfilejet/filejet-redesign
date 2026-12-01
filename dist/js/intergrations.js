@@ -1,39 +1,4 @@
 $(function () {
-    // integration log table
-    $('#integration-log-table').DataTable({
-        ajax: {
-            url: "../data5.json",
-            dataSrc: 'integration_log_data'
-        },
-        language: {
-            processing: '<div role="status"> </div>',
-            emptyTable: '<p class="emptytabledata">No Records Available</p>'
-        },
-        scrollX: true,
-        scrollY: false,
-        columns: [
-            { data: "date" },
-            { data: "time" },
-            { data: "user_name" },
-            { data: "action" },
-            {
-                data: "status", render: function (data, type, row) {
-                    return `<span class="d-inline-flex rounded-2 p-2 badge-${row.status.class}">${row.status.label}</span>`;
-                }
-            },
-            { data: "details" }
-        ],
-        order: [[0, "desc"]],
-        autoWidth: false,
-        lengthChange: false,  // Removed pagination
-        paging: false,  // Disable pagination
-        info: false,    // Hide table info
-    });
-
-
-    $('#in-agentic-tab').on('shown.bs.tab', function () {
-        $('#integration-log-table').DataTable().columns.adjust();
-    });
 
     const dateRangeInputs = $('.integrationTabsContent .integration-daterange');
 
@@ -54,9 +19,8 @@ $(function () {
 
     dateRangeInputs.on('apply.daterangepicker', function (ev, picker) {
         $(this).val(picker.chosenLabel === picker.locale.customRangeLabel
-            ? picker.startDate.format('MMM D, YYYY') + ' - ' + picker.endDate.format('MMM D, YYYY')
+            ? picker.startDate.format('DD MMM YYYY') + ' - ' + picker.endDate.format('DD MMM YYYY')
             : picker.chosenLabel);
-        console.log(picker.chosenLabel)
     });
 
     // show the default range ("Last 24 Hours") on load just for reference only
@@ -104,6 +68,17 @@ $(function () {
             $(tableId).DataTable().columns.adjust();
         });
     }
+
+    // agentic integration log table
+    initSyncLogTable('#integration-log-table', 'integration_log_data', '#in-agentic-tab', {
+        columns: [
+            { data: "date_time" },
+            { data: "user_name" },
+            { data: "action" },
+            { data: "status", render: badge },
+            { data: "details" }
+        ]
+    });
 
     initSyncLogTable('#sharepoint-log-table', 'sharepoint_log_data', '#in-sharepoint-tab', { scrollY: "32vh" });
 
