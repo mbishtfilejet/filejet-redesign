@@ -784,7 +784,7 @@ $(function () {
 
         target.stop(true, true)
 
-        if (value > 5000) {
+        if (value >= 5000) {
             target
                 .removeClass('d-none')
                 .hide()
