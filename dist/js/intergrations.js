@@ -86,24 +86,26 @@ $(function () {
 
     initSyncLogTable('#webhook-log-table', 'webhook_log_data', '#in-webhook-tab');
 
-    initSyncLogTable('#api-keys-table', 'api_keys_data', '#in-api-tab', {
-        columns: [
-            { data: "key_name" },
-            { data: "type", render: badge },
-            { data: "created_by" },
-            { data: "date_created" },
-            { data: "last_used" },
-            {
-                data: null, render: function () {
-                    return `
-                    <span role="button" tabindex="0">
-                        <span data-toggle="tooltip" aria-label="EDIT" data-bs-original-title="EDIT" data-bs-toggle="modal"
-                            data-bs-target="#editApiKey" class="icon icon-entity-edit"></span>
-                    </span>`;
-                }
+    const apiKeyColumns = [
+        { data: "key_name" },
+        { data: "type", render: badge },
+        { data: "created_by" },
+        { data: "date_created" },
+        { data: "last_used" },
+        {
+            data: null, render: function () {
+                return `
+            <span role="button" tabindex="0">
+                <span data-toggle="tooltip" aria-label="EDIT" data-bs-original-title="EDIT" data-bs-toggle="modal"
+                    data-bs-target="#editApiKey" class="icon icon-entity-edit"></span>
+            </span>`;
             }
-        ]
-    });
+        }
+    ];
+
+    initSyncLogTable('#api-keys-table', 'api_keys_data', '#in-api-tab', { columns: apiKeyColumns });
+
+    initSyncLogTable('#agentic-api-keys-table', 'api_keys_data', '#in-agentic-tab', { columns: apiKeyColumns });
 
     initSyncLogTable('#api-log-table', 'api_log_data', '#in-api-tab', {
         columns: [
@@ -130,5 +132,23 @@ $(function () {
     $("#editApiKeyPermissions").on("shown.bs.collapse", function () {
         $("#edit-api-scope-table").DataTable().columns.adjust();
     });
+
+    function toggleIntegrationSection(input) {
+        const body = $(input).closest('.integration-section').find('.integration-section-body');
+
+        body.toggleClass('d-none', !input.checked);
+
+        // table was hidden, so fix its column widths now that it shows
+        if (input.checked) {
+            body.find('table.dataTable').DataTable().columns.adjust();
+        }
+    }
+
+    $('.integration-section-switch').on('change', function () {
+        toggleIntegrationSection(this);
+    }).each(function () {
+        toggleIntegrationSection(this); // set the right state on page load
+    });
+
 
 });
