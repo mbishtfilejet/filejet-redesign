@@ -879,105 +879,200 @@
                                         </div>
                                         <!-- FileJet Webhook Header End -->
 
-                                        <!-- FileJet Webhook Authentication Start -->
-                                        <div class="p-3 bg-white rounded-2 integrations-section integration-save-card">
-                                            <h6 class="fw-bold mb-3">Authentication</h6>
-                                            <div class="row g-3">
-                                                <div class="col-12 col-md-4">
-                                                    <label for="webhook_key" class="form-label">Webhook
-                                                        Secret/Key</label>
-                                                    <input type="text" class="form-control" id="webhook_key"
-                                                        placeholder="Type in your Webhook Secret Key">
+                                        <!-- Documents Webhook Start -->
+                                        <div class="integration-section integrations-section p-3 bg-white rounded-2">
+                                            <div class="d-flex align-items-start justify-content-between gap-4">
+                                                <div>
+                                                    <h6 class="fw-bold mb-1">Documents Webhook</h6>
+                                                    <p class="integration-meta mb-0">Sends document events to your endpoint</p>
                                                 </div>
-                                                <div class="col-12 col-md-4">
-                                                    <label for="webhook_api_key" class="form-label">API Key</label>
-                                                    <div class="integration-password position-relative">
-                                                        <input type="password" class="form-control no-bg"
-                                                            id="webhook_api_key" placeholder="Type in your API Key">
-                                                        <span
-                                                            class="icon icon-eye-slash position-absolute cursor-pointer"></span>
-                                                        <span
-                                                            class="icon icon-eye position-absolute cursor-pointer d-none"></span>
-                                                    </div>
-                                                </div>
-                                                <div class="col-12 col-md-4">
-                                                    <label for="webhook_url" class="form-label">Webhook URL</label>
-                                                    <div class="integration-password position-relative">
-                                                        <input type="password" class="form-control no-bg"
-                                                            id="webhook_url" placeholder="Type in your Webhook URL">
-                                                        <span
-                                                            class="icon icon-eye-slash position-absolute cursor-pointer"></span>
-                                                        <span
-                                                            class="icon icon-eye position-absolute cursor-pointer d-none"></span>
-                                                    </div>
+                                                <div
+                                                    class="form-switch intergration-switch m-0 p-0 d-flex align-items-center flex-shrink-0">
+                                                    <input
+                                                        class="form-check-input integration-section-switch m-0 order-1 ms-2"
+                                                        type="checkbox" id="documentsWebhookSwitch" checked>
+                                                    <span class="form-switch-actiontext order-0">
+                                                        <span class="switch-checked">Active</span>
+                                                        <span class="switch-unchecked">Paused</span>
+                                                    </span>
                                                 </div>
                                             </div>
-                                            <p class="integration-meta my-3">Certificate-based authentication is coming
-                                                soon.</p>
-                                            <button type="button"
-                                                class="btn btn-dark p-2 py-0 rounded-1 text-capitalize"
-                                                disabled>Save</button>
+                                            <div class="integration-section-body pt-2">
+                                                <hr class="mt-0">
+                                                <div class="row g-3 mb-3">
+                                                    <div class="col-12">
+                                                        <label for="documentsWebhookUrl" class="form-label">Webhook
+                                                            URL</label>
+                                                        <input type="text" class="form-control" id="documentsWebhookUrl"
+                                                            placeholder="https://">
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label for="documentsWebhookSecret" class="form-label">Webhook
+                                                            Secret</label>
+                                                        <input type="password" class="form-control"
+                                                            id="documentsWebhookSecret" value=".............."
+                                                            placeholder="Type in your Webhook Secret">
+                                                    </div>
+                                                </div>
+                                                <h6 class="fw-bold mb-3">Document Types to Share</h6>
+                                                <div class="row row-cols-1 row-cols-md-3 g-2 mb-3">
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookDocStanding"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookDocStanding">Certificate of Standing</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookDocRA"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookDocRA">Registered Agent Filings</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookDocFormation"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookDocFormation">Formation Documents</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookDocFranchise"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookDocFranchise">Franchise Tax Filings</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookDocAnnual"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookDocAnnual">Annual Reports</label></div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookDocCustom"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookDocCustom">Custom Documents</label></div>
+                                                    </div>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-dark p-2 py-0 rounded-1 text-capitalize"
+                                                    disabled>Save</button>
+                                            </div>
                                         </div>
-                                        <!-- FileJet Webhook Authentication End -->
+                                        <!-- Documents Webhook End -->
 
-                                        <!-- FileJet Webhook Document Types Start -->
-                                        <div class="p-3 bg-white rounded-2 integrations-section integration-save-card">
-                                            <h6 class="fw-bold mb-3">Document Types</h6>
-                                            <div class="row row-cols-1 row-cols-md-3 g-2 mb-3">
-                                                <div class="col">
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            id="webhookDocStanding">
-                                                        <label class="form-check-label rights-label"
-                                                            for="webhookDocStanding">Certificate of Standing</label>
-                                                    </div>
+                                        <!-- SOP Notifications Webhook Start -->
+                                        <div class="integration-section integrations-section p-3 bg-white rounded-2">
+                                            <div class="d-flex align-items-start justify-content-between gap-4">
+                                                <div>
+                                                    <h6 class="fw-bold mb-1">SOP Notifications Webhook</h6>
+                                                    <p class="integration-meta mb-0">Sends SOP notification events to your endpoint</p>
                                                 </div>
-                                                <div class="col">
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            id="webhookDocRA">
-                                                        <label class="form-check-label rights-label"
-                                                            for="webhookDocRA">Registered Agent Filings</label>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            id="webhookDocFormation">
-                                                        <label class="form-check-label rights-label"
-                                                            for="webhookDocFormation">Formation Documents</label>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            id="webhookDocFranchise">
-                                                        <label class="form-check-label rights-label"
-                                                            for="webhookDocFranchise">Franchise Tax Filings</label>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            id="webhookDocAnnual">
-                                                        <label class="form-check-label rights-label"
-                                                            for="webhookDocAnnual">Annual Reports</label>
-                                                    </div>
-                                                </div>
-                                                <div class="col">
-                                                    <div class="form-check m-0">
-                                                        <input class="form-check-input" type="checkbox"
-                                                            id="webhookDocCustom">
-                                                        <label class="form-check-label rights-label"
-                                                            for="webhookDocCustom">Custom Documents</label>
-                                                    </div>
+                                                <div
+                                                    class="form-switch intergration-switch m-0 p-0 d-flex align-items-center flex-shrink-0">
+                                                    <input
+                                                        class="form-check-input integration-section-switch m-0 order-1 ms-2"
+                                                        type="checkbox" id="sopWebhookSwitch" checked>
+                                                    <span class="form-switch-actiontext order-0">
+                                                        <span class="switch-checked">Active</span>
+                                                        <span class="switch-unchecked">Paused</span>
+                                                    </span>
                                                 </div>
                                             </div>
-                                            <button type="button"
-                                                class="btn btn-dark p-2 py-0 rounded-1 text-capitalize"
-                                                disabled>Save</button>
+                                            <div class="integration-section-body pt-2">
+                                                <hr class="mt-0">
+                                                <div class="row g-3 mb-3">
+                                                    <div class="col-12">
+                                                        <label for="sopWebhookUrl" class="form-label">Webhook
+                                                            URL</label>
+                                                        <input type="text" class="form-control" id="sopWebhookUrl"
+                                                            placeholder="https://">
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label for="sopWebhookSecret" class="form-label">Webhook
+                                                            Secret</label>
+                                                        <input type="password" class="form-control" id="sopWebhookSecret" value=".............."
+                                                            placeholder="Type in your Webhook Secret">
+                                                    </div>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-dark p-2 py-0 rounded-1 text-capitalize"
+                                                    disabled>Save</button>
+                                            </div>
                                         </div>
-                                        <!-- FileJet Webhook Document Types End -->
+                                        <!-- SOP Notifications Webhook End -->
+
+                                        <!-- Entity Update Webhook Start -->
+                                        <div class="integration-section integrations-section p-3 bg-white rounded-2">
+                                            <div class="d-flex align-items-start justify-content-between gap-4">
+                                                <div>
+                                                    <h6 class="fw-bold mb-1">Entity Update Webhook</h6>
+                                                    <p class="integration-meta mb-0">Sends entity change events to your endpoint</p>
+                                                </div>
+                                                <div
+                                                    class="form-switch intergration-switch m-0 p-0 d-flex align-items-center flex-shrink-0">
+                                                    <input
+                                                        class="form-check-input integration-section-switch m-0 order-1 ms-2"
+                                                        type="checkbox" id="entityWebhookSwitch">
+                                                    <span class="form-switch-actiontext order-0">
+                                                        <span class="switch-checked">Active</span>
+                                                        <span class="switch-unchecked">Paused</span>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="integration-section-body pt-2">
+                                                <hr class="mt-0">
+                                                <div class="row g-3 mb-3">
+                                                    <div class="col-12">
+                                                        <label for="entityWebhookUrl" class="form-label">Webhook
+                                                            URL</label>
+                                                        <input type="text" class="form-control" id="entityWebhookUrl"
+                                                            placeholder="https://">
+                                                    </div>
+                                                    <div class="col-12">
+                                                        <label for="entityWebhookSecret" class="form-label">Webhook
+                                                            Secret</label>
+                                                        <input type="password" class="form-control" id="entityWebhookSecret"
+                                                            value=".............." placeholder="Type in your Webhook Secret">
+                                                    </div>
+                                                </div>
+                                                <h6 class="fw-bold mb-3">Entity Updates to Share</h6>
+                                                <div class="row row-cols-1 row-cols-md-3 g-2 mb-3">
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookEntityGeneral"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookEntityGeneral">General Entity
+                                                                Information</label></div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookEntityDirectors"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookEntityDirectors">Directors</label></div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookEntityOfficers"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookEntityOfficers">Officers</label></div>
+                                                    </div>
+                                                    <div class="col">
+                                                        <div class="form-check m-0"><input class="form-check-input"
+                                                                type="checkbox" id="webhookEntityStanding"><label
+                                                                class="form-check-label rights-label"
+                                                                for="webhookEntityStanding">Standing</label></div>
+                                                    </div>
+                                                </div>
+                                                <button type="button"
+                                                    class="btn btn-dark p-2 py-0 rounded-1 text-capitalize"
+                                                    disabled>Save</button>
+                                            </div>
+                                        </div>
+                                        <!-- Entity Update Webhook End -->
 
                                         <!-- FileJet Webhook Integration Log Start -->
                                         <div>
@@ -1088,7 +1183,7 @@
                                         <!-- FileJet API Keys Start -->
                                         <div class="integration-section p-3 bg-white rounded-2">
                                             <h6 class="fw-bold mb-1">API Keys</h6>
-                                            <p class="integration-meta mb-2">System can connect with API Key</p>
+                                            <p class="integration-meta mb-2">Connects your systems to Filejet with an API key</p>
                                             <hr>
                                             <div class="d-flex align-items-center justify-content-between gap-4">
                                                 <p class="fw-bold mb-0">Enable API Keys for Filejet API</p>
@@ -1133,8 +1228,7 @@
                                         <!-- FileJet API OAuth Start -->
                                         <div class="integration-section p-3 bg-white rounded-2">
                                             <h6 class="fw-bold mb-1">OAuth Authentication</h6>
-                                            <p class="integration-meta mb-2">Users sign in to Filejet from their AI
-                                                agents. Requests run as that user, with their permissions.</p>
+                                            <p class="integration-meta mb-2">Users sign in to Filejet with their own login. Requests run as that user, with their permissions.</p>
                                             <hr>
                                             <div class="d-flex align-items-center justify-content-between gap-4">
                                                 <p class="fw-bold mb-0">Enable OAuth for Filejet API</p>
@@ -1150,22 +1244,22 @@
                                                 </div>
                                             </div>
                                             <div class="integration-section-body pt-2 d-none">
-                                                <p class="integration-meta mb-3">
+                                                <p class="integration-meta mb-0">
                                                     Turn it on for specific users or roles in
                                                     <a href="./users-v1.html"
                                                         class="text-indigo fw-bold text-decoration-none">Users &amp;
                                                         Roles</a>
                                                     - 3 users have access.
                                                 </p>
-                                                <div class="integration-key-box p-3 border rounded-2">
-                                                    <p class="fw-bold mb-0">MCP Server</p>
+                                                <!-- <div class="integration-key-box p-3 border rounded-2">
+                                                    <p class="fw-bold mb-0">API BASE URL</p>
                                                     <a href="#"
-                                                        class="integration-mcp-server text-break text-lighter fs-6">https://filejet-redesign.vercel.app/mcp</a>
+                                                        class="integration-mcp-server text-break text-lighter fs-6">https://filejet-redesign.vercel.app/api</a>
                                                     <button type="button" class="btn rounded p-1 integration-copy ms-2"
                                                         data-bs-toggle="tooltip" data-bs-title="Copy">
                                                         <span class="icon icon-copy icon-smd m-0"></span>
                                                     </button>
-                                                </div>
+                                                </div> -->
                                             </div>
                                         </div>
                                         <!-- FileJet API OAuth End -->
@@ -1320,7 +1414,7 @@
                                         <!-- Agentic API Keys Start -->
                                         <div class="integration-section p-3 bg-white rounded-2">
                                             <h6 class="fw-bold mb-1">API Keys</h6>
-                                            <p class="integration-meta mb-2">System can connect with API Key.</p>
+                                            <p class="integration-meta mb-2">Connects AI agents to Filejet with an API key</p>
                                             <hr>
                                             <div class="d-flex align-items-center justify-content-between gap-4">
                                                 <p class="fw-bold mb-0">Enable API Keys for Filejet Agentic Interface
